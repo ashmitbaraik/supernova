@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina Learning Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6ff;
+      --surface: #ffffff;
+      --primary: #0a0638;
+      --secondary: #712ae2;
+      --text: #0b1c30;
+      --muted: #606878;
+      --line: #d9dff0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Geist", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+    }
+
+    .sidebar {
+      background: var(--primary);
+      color: #fff;
+      padding: 24px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand h2 {
+      margin: 0;
+      font-size: 24px;
+      color: #b09bff;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      opacity: 0.7;
+      font-size: 13px;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+      flex: 1;
+    }
+
+    .menu-btn {
+      border: 0;
+      background: transparent;
+      color: #d0d6ff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .menu-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+    .menu-btn.active {
+      background: rgba(113,42,226,0.35);
+      color: #fff;
+      border-left: 3px solid #7e44ec;
+    }
+
+    .upgrade {
+      border: 0;
+      background: linear-gradient(135deg, #7f42f3, #6827e0);
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 24px;
+      color: var(--secondary);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c6b6ff, #8f69ff);
+    }
+
+    .frame-wrap {
+      padding: 18px 18px 24px;
+      height: calc(100vh - 68px);
+    }
+
+    .page-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: 0 10px 30px rgba(11, 28, 48, 0.08);
+    }
+
+    .mobile-nav {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .frame-wrap { padding: 12px; height: calc(100vh - 122px); }
+      .topbar { position: sticky; top: 0; }
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 4px;
+        border-top: 1px solid var(--line);
+        background: #fff;
+        padding: 8px;
+        position: sticky;
+        bottom: 0;
+      }
+      .mobile-btn {
+        border: 0;
+        background: transparent;
+        font-size: 11px;
+        padding: 8px 4px;
+        border-radius: 8px;
+        color: var(--muted);
+      }
+      .mobile-btn.active {
+        background: #efe8ff;
+        color: var(--secondary);
+        font-weight: 600;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>Lumina Learning</h2>
+        <p>Lumina Academy Suite</p>
+      </div>
+
+      <nav class="menu" id="desktopMenu">
+        <button class="menu-btn active" data-page="page1.html" data-title="Dashboard">Dashboard</button>
+        <button class="menu-btn" data-page="page2.html" data-title="AI Tutor">AI Tutor</button>
+        <button class="menu-btn" data-page="page3.html" data-title="Community">Community</button>
+        <button class="menu-btn" data-page="page4.html" data-title="Bookstore">Bookstore</button>
+        <button class="menu-btn" data-page="page5.html" data-title="Rewards">Rewards</button>
+        <button class="menu-btn" data-page="page6.html" data-title="Settings">Settings</button>
+      </nav>
+
+      <button class="upgrade">Upgrade to Pro</button>
+    </aside>
+
+    <section class="main">
+      <header class="topbar">
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="top-actions">
+          <span>All Pages in One Entry</span>
+          <div class="avatar"></div>
+        </div>
+      </header>
+
+      <div class="frame-wrap">
+        <iframe id="pageFrame" class="page-frame" src="page1.html" title="Lumina Page"></iframe>
+      </div>
+
+      <nav class="mobile-nav" id="mobileMenu">
+        <button class="mobile-btn active" data-page="page1.html" data-title="Dashboard">Home</button>
+        <button class="mobile-btn" data-page="page2.html" data-title="AI Tutor">Tutor</button>
+        <button class="mobile-btn" data-page="page3.html" data-title="Community">Forum</button>
+        <button class="mobile-btn" data-page="page4.html" data-title="Bookstore">Books</button>
+        <button class="mobile-btn" data-page="page5.html" data-title="Rewards">Rewards</button>
+        <button class="mobile-btn" data-page="page6.html" data-title="Settings">Settings</button>
+      </nav>
+    </section>
+  </div>
+
+  <script>
+    const pageFrame = document.getElementById("pageFrame");
+    const pageTitle = document.getElementById("pageTitle");
+    const desktopButtons = Array.from(document.querySelectorAll("#desktopMenu .menu-btn"));
+    const mobileButtons = Array.from(document.querySelectorAll("#mobileMenu .mobile-btn"));
+    const allButtons = [...desktopButtons, ...mobileButtons];
+
+    function setActive(page, title) {
+      pageFrame.src = page;
+      pageTitle.textContent = title;
+
+      allButtons.forEach((btn) => {
+        const isActive = btn.dataset.page === page;
+        btn.classList.toggle("active", isActive);
+      });
+    }
+
+    allButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setActive(btn.dataset.page, btn.dataset.title);
+      });
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (!event.altKey) return;
+      const map = {
+        Digit1: ["page1.html", "Dashboard"],
+        Digit2: ["page2.html", "AI Tutor"],
+        Digit3: ["page3.html", "Community"],
+        Digit4: ["page4.html", "Bookstore"],
+        Digit5: ["page5.html", "Rewards"],
+        Digit6: ["page6.html", "Settings"]
+      };
+      const selected = map[event.code];
+      if (selected) {
+        setActive(selected[0], selected[1]);
+      }
+    });
+  </script>
+</body>
+</html>
